@@ -5,35 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Use — Blink4!</title>
   <link rel="icon" href="assets/images/icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { blink: { bg: '#07070c', surface: '#12121c', cyan: '#00f5d4', pink: '#ff006e', violet: '#8338ec', gold: '#ffd84d' } },
-          fontFamily: { display: ['Orbitron', 'sans-serif'], headline: ['Syne', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+          colors: {
+            blink: {
+              bg: '#07070c',
+              surface: '#12121c',
+              cyan: '#00f5d4',
+              pink: '#ff006e',
+              violet: '#8338ec',
+              gold: '#ffd84d',
+            },
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            headline: ['Syne', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            neon: '0 0 40px rgba(0, 245, 212, 0.35), 0 0 80px rgba(131, 56, 236, 0.15)',
+          },
+          backgroundImage: {
+            'grid-glow': 'linear-gradient(rgba(0,245,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,212,0.04) 1px, transparent 1px)',
+          },
         },
       },
     };
   </script>
   <link rel="stylesheet" href="assets/css/effects.css">
 </head>
-<body class="bg-blink-bg text-white font-body antialiased min-h-screen">
-  <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,0,110,0.06),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(0,245,212,0.06),transparent_50%)]"></div>
+<body data-page="terms" class="bg-blink-bg text-white font-body antialiased overflow-x-hidden min-h-screen">
+  <div id="chrome-ambient"></div>
+  <div id="chrome-nav"></div>
 
-  <header class="border-b border-white/5 bg-blink-bg/80 backdrop-blur-xl sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-display font-bold text-blink-cyan tracking-widest">BLINK4</a>
-      <nav class="flex gap-6 text-sm text-white/50">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="privacy.html" class="hover:text-white">Privacy</a>
-        <a href="terms.html" class="text-blink-cyan">Terms</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-5 py-16">
+  <main class="max-w-3xl mx-auto px-5 pt-28 pb-16">
     <h1 class="font-headline text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blink-cyan to-blink-violet bg-clip-text text-transparent">Terms of Use</h1>
     <p class="text-white/40 text-sm mb-10">Last updated: March 2026 · EULA</p>
 
@@ -76,9 +87,10 @@
     </article>
   </main>
 
-  <footer class="border-t border-white/5 py-8 text-center text-sm text-white/30">
-    <a href="index.html" class="hover:text-blink-cyan">← Back to Blink4!</a>
-  </footer>
+  <div id="chrome-footer"></div>
+
+  <script src="assets/js/chrome.js"></script>
+  <script>blink4Chrome.init()</script>
   <script src="assets/js/site.js"></script>
 </body>
 </html>

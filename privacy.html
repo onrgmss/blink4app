@@ -5,35 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Blink4!</title>
   <link rel="icon" href="assets/images/icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: { blink: { bg: '#07070c', surface: '#12121c', cyan: '#00f5d4', pink: '#ff006e', violet: '#8338ec' } },
-          fontFamily: { display: ['Orbitron', 'sans-serif'], headline: ['Syne', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+          colors: {
+            blink: {
+              bg: '#07070c',
+              surface: '#12121c',
+              cyan: '#00f5d4',
+              pink: '#ff006e',
+              violet: '#8338ec',
+              gold: '#ffd84d',
+            },
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            headline: ['Syne', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            neon: '0 0 40px rgba(0, 245, 212, 0.35), 0 0 80px rgba(131, 56, 236, 0.15)',
+          },
+          backgroundImage: {
+            'grid-glow': 'linear-gradient(rgba(0,245,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,212,0.04) 1px, transparent 1px)',
+          },
         },
       },
     };
   </script>
   <link rel="stylesheet" href="assets/css/effects.css">
 </head>
-<body class="bg-blink-bg text-white font-body antialiased min-h-screen">
-  <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(0,245,212,0.08),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(131,56,236,0.08),transparent_50%)]"></div>
+<body data-page="privacy" class="bg-blink-bg text-white font-body antialiased overflow-x-hidden min-h-screen">
+  <div id="chrome-ambient"></div>
+  <div id="chrome-nav"></div>
 
-  <header class="border-b border-white/5 bg-blink-bg/80 backdrop-blur-xl sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-display font-bold text-blink-cyan tracking-widest">BLINK4</a>
-      <nav class="flex gap-6 text-sm text-white/50">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="terms.html" class="hover:text-white">Terms</a>
-        <a href="privacy.html" class="text-blink-cyan">Privacy</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-5 py-16">
+  <main class="max-w-3xl mx-auto px-5 pt-28 pb-16">
     <h1 class="font-headline text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blink-cyan to-blink-pink bg-clip-text text-transparent">Privacy Policy</h1>
     <p class="text-white/40 text-sm mb-10">Last updated: March 2026</p>
 
@@ -42,7 +53,7 @@
       <button type="button" data-lang-tab="tr" class="px-4 py-2 rounded-full text-sm font-semibold border border-white/10 text-white/50">Türkçe</button>
     </div>
 
-    <article data-lang-panel="en" class="prose prose-invert max-w-none space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
+    <article data-lang-panel="en" class="space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Introduction</h2><p class="text-white/60 leading-relaxed">Blink4! ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p></section>
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Information We Collect</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li><strong class="text-white/80">Account:</strong> Email and display name.</li><li><strong class="text-white/80">Game data:</strong> Scores, achievements, league progress.</li><li><strong class="text-white/80">Device:</strong> Device type, OS, advertising identifiers.</li></ul></section>
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">How We Use Information</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li>Provide and maintain the game</li><li>Leaderboards and competitive features</li><li>Process purchases and subscriptions</li><li>Improve the app and show ads (unless BlinkPass is active)</li></ul></section>
@@ -52,7 +63,7 @@
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Contact</h2><p class="text-white/60"><a href="mailto:onurgumus725@gmail.com" class="text-blink-cyan">onurgumus725@gmail.com</a></p></section>
     </article>
 
-    <article data-lang-panel="tr" class="hidden prose prose-invert max-w-none space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
+    <article data-lang-panel="tr" class="hidden space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Giriş</h2><p class="text-white/60 leading-relaxed">Blink4! gizliliğinizi korumayı taahhüt eder. Bu politika verilerinizi nasıl topladığımızı ve kullandığımızı açıklar.</p></section>
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Toplanan Veriler</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li>Hesap: e-posta ve görünen ad</li><li>Oyun verileri: skor, lig, başarılar</li><li>Cihaz bilgileri</li></ul></section>
       <section><h2 class="font-display text-blink-cyan text-lg mb-3">Kullanım</h2><p class="text-white/60">Oyun hizmeti, liderlik tablosu, satın almalar ve reklamlar (BlinkPass yoksa).</p></section>
@@ -60,9 +71,10 @@
     </article>
   </main>
 
-  <footer class="border-t border-white/5 py-8 text-center text-sm text-white/30">
-    <a href="index.html" class="hover:text-blink-cyan">← Back to Blink4!</a>
-  </footer>
+  <div id="chrome-footer"></div>
+
+  <script src="assets/js/chrome.js"></script>
+  <script>blink4Chrome.init()</script>
   <script src="assets/js/site.js"></script>
 </body>
 </html>
