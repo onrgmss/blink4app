@@ -1,6 +1,25 @@
 (() => {
   const storageKey = 'blink4_lang';
 
+  function showLangEl(el, show) {
+    el.classList.toggle('hidden', !show);
+    el.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+
+  function setLangPanel(lang) {
+    document.querySelectorAll('[data-lang-panel]').forEach((panel) => {
+      showLangEl(panel, panel.dataset.langPanel === lang);
+    });
+    document.querySelectorAll('[data-lang-tab]').forEach((btn) => {
+      const active = btn.dataset.langTab === lang;
+      btn.classList.toggle('bg-blink-cyan/15', active);
+      btn.classList.toggle('text-blink-cyan', active);
+      btn.classList.toggle('border-blink-cyan/40', active);
+      btn.classList.toggle('text-white/50', !active);
+      btn.classList.toggle('border-white/10', !active);
+    });
+  }
+
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
@@ -10,8 +29,11 @@
       btn.classList.toggle('text-white/50', btn.dataset.langBtn !== lang);
     });
     document.querySelectorAll('[data-lang]').forEach((el) => {
-      el.hidden = el.dataset.lang !== lang;
+      showLangEl(el, el.dataset.lang === lang);
     });
+    if (document.querySelector('[data-lang-panel]')) {
+      setLangPanel(lang);
+    }
     try {
       localStorage.setItem(storageKey, lang);
     } catch (_) {
@@ -21,6 +43,10 @@
 
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => setLang(btn.dataset.langBtn));
+  });
+
+  document.querySelectorAll('[data-lang-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => setLang(btn.dataset.langTab));
   });
 
   const saved = (() => {
@@ -41,25 +67,6 @@
       link.addEventListener('click', () => mobilePanel.classList.add('hidden'));
     });
   }
-
-  document.querySelectorAll('[data-lang-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.langTab;
-      const group = btn.closest('[data-lang-group]');
-      if (!group) return;
-      group.querySelectorAll('[data-lang-tab]').forEach((b) => {
-        const active = b.dataset.langTab === lang;
-        b.classList.toggle('bg-blink-cyan/15', active);
-        b.classList.toggle('text-blink-cyan', active);
-        b.classList.toggle('border-blink-cyan/40', active);
-        b.classList.toggle('text-white/50', !active);
-        b.classList.toggle('border-white/10', !active);
-      });
-      group.querySelectorAll('[data-lang-panel]').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.dataset.langPanel !== lang);
-      });
-    });
-  });
 
   const reveals = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver(
