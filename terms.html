@@ -1,148 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Use — Blink4!</title>
-  <meta name="description" content="Blink4! Terms of Use (EULA) including BlinkPass subscription terms.">
   <link rel="icon" href="assets/images/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { blink: { bg: '#07070c', surface: '#12121c', cyan: '#00f5d4', pink: '#ff006e', violet: '#8338ec', gold: '#ffd84d' } },
+          fontFamily: { display: ['Orbitron', 'sans-serif'], headline: ['Syne', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/effects.css">
 </head>
-<body>
-  <div class="bg"></div>
-  <div class="grid"></div>
+<body class="bg-blink-bg text-white font-body antialiased min-h-screen">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,0,110,0.06),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(0,245,212,0.06),transparent_50%)]"></div>
 
-  <header class="nav">
-    <a href="index.html" class="brand">
-      <img src="assets/images/icon.png" alt="Blink4 icon" width="36" height="36">
-      <span>BLINK4!</span>
-    </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html" class="active">Terms</a>
-      <a href="mailto:onurgumus725@gmail.com">Contact</a>
+  <header class="border-b border-white/5 bg-blink-bg/80 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-blink-cyan tracking-widest">BLINK4</a>
+      <nav class="flex gap-6 text-sm text-white/50">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="privacy.html" class="hover:text-white">Privacy</a>
+        <a href="terms.html" class="text-blink-cyan">Terms</a>
+      </nav>
     </div>
-    <button class="menu-btn" type="button" data-menu-btn aria-label="Menu">☰</button>
   </header>
 
-  <div class="mobile-panel" data-mobile-panel>
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="mailto:onurgumus725@gmail.com">Contact</a>
-  </div>
+  <main class="max-w-3xl mx-auto px-5 py-16">
+    <h1 class="font-headline text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blink-cyan to-blink-violet bg-clip-text text-transparent">Terms of Use</h1>
+    <p class="text-white/40 text-sm mb-10">Last updated: March 2026 · EULA</p>
 
-  <main class="legal">
-    <div class="container">
-      <div class="legal-header">
-        <h1 class="display gradient-text">Terms of Use</h1>
-        <p>Last updated: March 2026</p>
-      </div>
-
-      <div class="lang-tabs" data-lang-group>
-        <button type="button" class="active" data-lang-tab="en">English</button>
-        <button type="button" data-lang-tab="tr">Türkçe</button>
-      </div>
-
-      <article class="legal-card lang-panel active" data-lang-panel="en">
-        <h2>Agreement</h2>
-        <p>By downloading or using Blink4! ("the App"), you agree to these Terms of Use. If you do not agree, do not use the App.</p>
-
-        <h2>License</h2>
-        <p>We grant you a limited, non-exclusive, non-transferable license to use the App for personal, non-commercial entertainment.</p>
-
-        <h2>Accounts</h2>
-        <p>You are responsible for your account. You may delete your account at any time in <strong>Profile → Delete Account</strong>.</p>
-
-        <h2>In-App Purchases</h2>
-        <ul>
-          <li><strong>Gem packs</strong> are consumable one-time purchases used inside the App.</li>
-          <li>All purchases are processed by Apple App Store or Google Play and subject to their terms.</li>
-          <li>Consumable purchases cannot be restored after use.</li>
-        </ul>
-
-        <h2>BlinkPass Subscription</h2>
-        <ul>
-          <li><strong>BlinkPass</strong> is an auto-renewable monthly subscription.</li>
-          <li>Payment is charged to your Apple ID or Google Play account at confirmation of purchase.</li>
-          <li>Subscription automatically renews unless canceled at least <strong>24 hours</strong> before the end of the current period.</li>
-          <li>Your account is charged for renewal within 24 hours prior to the end of the current period.</li>
-          <li>Manage or cancel: <strong>Settings → Apple ID → Subscriptions</strong> (iOS) or Google Play subscriptions (Android).</li>
-          <li>Any unused portion of a free trial is forfeited when you purchase a subscription.</li>
-        </ul>
-        <p>While active, BlinkPass may include ad-free play, daily gems, doubled daily quest rewards, and a gold leaderboard name, as shown in the App.</p>
-
-        <h2>Restore Purchases</h2>
-        <p>BlinkPass subscriptions can be restored with <strong>Restore Purchases</strong> in the Shop. Gem packs are consumable and are not restored.</p>
-
-        <h2>Conduct</h2>
-        <p>You agree not to cheat, exploit bugs, harass others, or use offensive display names.</p>
-
-        <h2>Advertising</h2>
-        <p>The App may show ads via Google AdMob unless you have an active BlinkPass subscription.</p>
-
-        <h2>Privacy</h2>
-        <p>See our <a href="privacy.html">Privacy Policy</a>.</p>
-
-        <h2>Disclaimer</h2>
-        <p>The App is provided "as is" without warranties. To the extent permitted by law, we are not liable for indirect damages.</p>
-
-        <h2>Changes</h2>
-        <p>We may update these Terms. Continued use after changes constitutes acceptance.</p>
-
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:onurgumus725@gmail.com">onurgumus725@gmail.com</a></p>
-      </article>
-
-      <article class="legal-card lang-panel" data-lang-panel="tr">
-        <h2>Sözleşme</h2>
-        <p>Blink4! uygulamasını indirerek veya kullanarak bu Kullanım Koşullarını kabul etmiş olursunuz.</p>
-
-        <h2>Lisans</h2>
-        <p>Uygulamayı yalnızca kişisel, ticari olmayan eğlence amacıyla kullanma lisansı verilir.</p>
-
-        <h2>Hesap</h2>
-        <p>Hesabınızdan siz sorumlusunuz. <strong>Profil → Hesabı Sil</strong> ile hesabınızı silebilirsiniz.</p>
-
-        <h2>Uygulama İçi Satın Almalar</h2>
-        <ul>
-          <li><strong>Elmas paketleri</strong> tüketilebilir tek seferlik satın almalardır.</li>
-          <li>Ödemeler App Store veya Google Play üzerinden işlenir.</li>
-        </ul>
-
-        <h2>BlinkPass Aboneliği</h2>
-        <ul>
-          <li><strong>BlinkPass</strong> otomatik yenilenen aylık aboneliktir.</li>
-          <li>Ödeme satın alma onayında Apple ID veya Google Play hesabınıza yansıtılır.</li>
-          <li>Mevcut dönem bitmeden en az <strong>24 saat</strong> önce iptal edilmediği sürece abonelik otomatik yenilenir.</li>
-          <li>Yönetim: <strong>Ayarlar → Apple ID → Abonelikler</strong> (iOS) veya Google Play abonelikleri (Android).</li>
-        </ul>
-
-        <h2>Gizlilik</h2>
-        <p><a href="privacy.html">Gizlilik Politikamıza</a> bakın.</p>
-
-        <h2>İletişim</h2>
-        <p>E-posta: <a href="mailto:onurgumus725@gmail.com">onurgumus725@gmail.com</a></p>
-      </article>
+    <div class="flex gap-2 mb-8" data-lang-group>
+      <button type="button" data-lang-tab="en" class="px-4 py-2 rounded-full text-sm font-semibold border bg-blink-cyan/15 text-blink-cyan border-blink-cyan/40">English</button>
+      <button type="button" data-lang-tab="tr" class="px-4 py-2 rounded-full text-sm font-semibold border border-white/10 text-white/50">Türkçe</button>
     </div>
+
+    <article data-lang-panel="en" class="space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm text-white/60 leading-relaxed">
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Agreement</h2><p>By using Blink4!, you agree to these Terms. If you disagree, do not use the App.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">In-App Purchases</h2><p>Gem packs are consumable one-time purchases. Payments are processed by Apple or Google.</p></section>
+      <section class="rounded-2xl border border-blink-gold/25 bg-blink-gold/5 p-6">
+        <h2 class="font-display text-blink-gold text-lg mb-3">BlinkPass Subscription</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>BlinkPass is an <strong class="text-white/80">auto-renewable monthly</strong> subscription.</li>
+          <li>Payment is charged to your Apple ID or Google Play account at confirmation.</li>
+          <li>Renews automatically unless canceled <strong class="text-white/80">at least 24 hours</strong> before the period ends.</li>
+          <li>Manage: <strong class="text-white/80">Settings → Apple ID → Subscriptions</strong> (iOS) or Google Play subscriptions.</li>
+          <li>Benefits while active: ad-free play, daily gems, doubled quest rewards, gold leaderboard name (as shown in-app).</li>
+        </ul>
+      </section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Restore Purchases</h2><p>BlinkPass can be restored via Shop → Restore Purchases. Gem packs are consumable and not restored.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Privacy</h2><p>See our <a href="privacy.html" class="text-blink-cyan hover:underline">Privacy Policy</a>.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Contact</h2><p><a href="mailto:onurgumus725@gmail.com" class="text-blink-cyan">onurgumus725@gmail.com</a></p></section>
+    </article>
+
+    <article data-lang-panel="tr" class="hidden space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm text-white/60 leading-relaxed">
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Sözleşme</h2><p>Blink4! kullanarak bu koşulları kabul etmiş olursunuz.</p></section>
+      <section class="rounded-2xl border border-blink-gold/25 bg-blink-gold/5 p-6">
+        <h2 class="font-display text-blink-gold text-lg mb-3">BlinkPass Aboneliği</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>Otomatik yenilenen <strong class="text-white/80">aylık</strong> aboneliktir.</li>
+          <li>Ödeme Apple ID veya Google Play hesabınıza yansıtılır.</li>
+          <li>Dönem bitmeden en az <strong class="text-white/80">24 saat</strong> önce iptal edilmezse yenilenir.</li>
+          <li>Yönetim: <strong class="text-white/80">Ayarlar → Apple ID → Abonelikler</strong></li>
+        </ul>
+      </section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">Gizlilik</h2><p><a href="privacy.html" class="text-blink-cyan hover:underline">Gizlilik Politikası</a></p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3 text-white/90">İletişim</h2><p><a href="mailto:onurgumus725@gmail.com" class="text-blink-cyan">onurgumus725@gmail.com</a></p></section>
+    </article>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <a href="index.html" class="brand"><img src="assets/images/icon.png" alt="" width="28" height="28"><span>BLINK4!</span></a>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="mailto:onurgumus725@gmail.com">Contact</a>
-      </div>
-      <p class="copyright">© 2026 Onur Gümüş</p>
-    </div>
+  <footer class="border-t border-white/5 py-8 text-center text-sm text-white/30">
+    <a href="index.html" class="hover:text-blink-cyan">← Back to Blink4!</a>
   </footer>
-
   <script src="assets/js/site.js"></script>
 </body>
 </html>

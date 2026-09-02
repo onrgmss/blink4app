@@ -1,163 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Blink4!</title>
-  <meta name="description" content="Blink4! Privacy Policy — how we collect, use and protect your data.">
   <link rel="icon" href="assets/images/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { blink: { bg: '#07070c', surface: '#12121c', cyan: '#00f5d4', pink: '#ff006e', violet: '#8338ec' } },
+          fontFamily: { display: ['Orbitron', 'sans-serif'], headline: ['Syne', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/effects.css">
 </head>
-<body>
-  <div class="bg"></div>
-  <div class="grid"></div>
+<body class="bg-blink-bg text-white font-body antialiased min-h-screen">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(0,245,212,0.08),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(131,56,236,0.08),transparent_50%)]"></div>
 
-  <header class="nav">
-    <a href="index.html" class="brand">
-      <img src="assets/images/icon.png" alt="Blink4 icon" width="36" height="36">
-      <span>BLINK4!</span>
-    </a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html" class="active">Privacy</a>
-      <a href="mailto:onurgumus725@gmail.com">Contact</a>
+  <header class="border-b border-white/5 bg-blink-bg/80 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-blink-cyan tracking-widest">BLINK4</a>
+      <nav class="flex gap-6 text-sm text-white/50">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="terms.html" class="hover:text-white">Terms</a>
+        <a href="privacy.html" class="text-blink-cyan">Privacy</a>
+      </nav>
     </div>
-    <button class="menu-btn" type="button" data-menu-btn aria-label="Menu">☰</button>
   </header>
 
-  <div class="mobile-panel" data-mobile-panel>
-    <a href="index.html">Home</a>
-    <a href="terms.html">Terms</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="mailto:onurgumus725@gmail.com">Contact</a>
-  </div>
+  <main class="max-w-3xl mx-auto px-5 py-16">
+    <h1 class="font-headline text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-blink-cyan to-blink-pink bg-clip-text text-transparent">Privacy Policy</h1>
+    <p class="text-white/40 text-sm mb-10">Last updated: March 2026</p>
 
-  <main class="legal">
-    <div class="container">
-      <div class="legal-header">
-        <h1 class="display gradient-text">Privacy Policy</h1>
-        <p>Last updated: March 2026</p>
-      </div>
-
-      <div class="lang-tabs" data-lang-group>
-        <button type="button" class="active" data-lang-tab="en">English</button>
-        <button type="button" data-lang-tab="tr">Türkçe</button>
-      </div>
-
-      <article class="legal-card lang-panel active" data-lang-panel="en">
-        <h2>Introduction</h2>
-        <p>Blink4! ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
-
-        <h2>Information We Collect</h2>
-        <ul>
-          <li><strong>Account Information:</strong> Email address and display name when you create an account.</li>
-          <li><strong>Game Data:</strong> Scores, achievements, league progress, and gameplay statistics.</li>
-          <li><strong>Device Information:</strong> Device type, OS version, and advertising identifiers for analytics and ads.</li>
-        </ul>
-
-        <h2>How We Use Your Information</h2>
-        <ul>
-          <li>Provide and maintain the game service</li>
-          <li>Display leaderboards and competitive features</li>
-          <li>Process in-app purchases and subscriptions</li>
-          <li>Improve the app and user experience</li>
-          <li>Show advertisements (unless you have BlinkPass)</li>
-          <li>Communicate about updates or support</li>
-        </ul>
-
-        <h2>Advertising</h2>
-        <p>Blink4! uses Google AdMob to display advertisements. AdMob may collect and use data to provide personalized ads. You can limit ad tracking in your device settings.</p>
-        <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
-
-        <h2>Data Storage</h2>
-        <p>Your data is stored securely using Google Firebase. We use appropriate measures to protect your information from unauthorized access.</p>
-
-        <h2>Third-Party Services</h2>
-        <ul>
-          <li>Google Firebase (authentication &amp; database)</li>
-          <li>Google AdMob (advertising)</li>
-          <li>RevenueCat (in-app purchases &amp; subscriptions)</li>
-          <li>Apple Sign In (iOS authentication)</li>
-          <li>Google Sign In (authentication)</li>
-        </ul>
-
-        <h2>Children's Privacy</h2>
-        <p>We do not knowingly collect personal information from children under 13 without parental consent. Contact us if you believe a child has provided data.</p>
-
-        <h2>Your Rights</h2>
-        <ul>
-          <li>Access your personal data</li>
-          <li>Request deletion of your account and data</li>
-          <li>Opt out of personalized advertising</li>
-        </ul>
-        <p>Delete your account in the app: <strong>Profile → Delete Account</strong>.</p>
-
-        <h2>Changes</h2>
-        <p>We may update this policy. Changes will be posted on this page with an updated date.</p>
-
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:onurgumus725@gmail.com">onurgumus725@gmail.com</a></p>
-      </article>
-
-      <article class="legal-card lang-panel" data-lang-panel="tr">
-        <h2>Giriş</h2>
-        <p>Blink4! ("biz") gizliliğinizi korumayı taahhüt eder. Bu politika, mobil uygulamayı kullanırken bilgilerinizi nasıl topladığımızı ve kullandığımızı açıklar.</p>
-
-        <h2>Topladığımız Veriler</h2>
-        <ul>
-          <li><strong>Hesap bilgileri:</strong> E-posta ve görünen ad.</li>
-          <li><strong>Oyun verileri:</strong> Skorlar, başarılar, lig ilerlemesi ve istatistikler.</li>
-          <li><strong>Cihaz bilgileri:</strong> Cihaz türü, işletim sistemi ve reklam kimlikleri.</li>
-        </ul>
-
-        <h2>Verilerin Kullanımı</h2>
-        <ul>
-          <li>Oyun hizmetini sunmak ve sürdürmek</li>
-          <li>Liderlik ve rekabet özelliklerini göstermek</li>
-          <li>Uygulama içi satın almaları işlemek</li>
-          <li>Uygulamayı geliştirmek</li>
-          <li>Reklam göstermek (BlinkPass yoksa)</li>
-        </ul>
-
-        <h2>Reklamlar</h2>
-        <p>Google AdMob kullanıyoruz. Kişiselleştirilmiş reklamları cihaz ayarlarından sınırlayabilirsiniz.</p>
-
-        <h2>Üçüncü Taraf Hizmetler</h2>
-        <ul>
-          <li>Google Firebase</li>
-          <li>Google AdMob</li>
-          <li>RevenueCat</li>
-          <li>Apple / Google ile giriş</li>
-        </ul>
-
-        <h2>Çocukların Gizliliği</h2>
-        <p>13 yaş altından bilerek veri toplamıyoruz.</p>
-
-        <h2>Haklarınız</h2>
-        <p>Hesabınızı uygulama içinden silebilirsiniz: <strong>Profil → Hesabı Sil</strong>.</p>
-
-        <h2>İletişim</h2>
-        <p>E-posta: <a href="mailto:onurgumus725@gmail.com">onurgumus725@gmail.com</a></p>
-      </article>
+    <div class="flex gap-2 mb-8" data-lang-group>
+      <button type="button" data-lang-tab="en" class="px-4 py-2 rounded-full text-sm font-semibold border bg-blink-cyan/15 text-blink-cyan border-blink-cyan/40">English</button>
+      <button type="button" data-lang-tab="tr" class="px-4 py-2 rounded-full text-sm font-semibold border border-white/10 text-white/50">Türkçe</button>
     </div>
+
+    <article data-lang-panel="en" class="prose prose-invert max-w-none space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Introduction</h2><p class="text-white/60 leading-relaxed">Blink4! ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Information We Collect</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li><strong class="text-white/80">Account:</strong> Email and display name.</li><li><strong class="text-white/80">Game data:</strong> Scores, achievements, league progress.</li><li><strong class="text-white/80">Device:</strong> Device type, OS, advertising identifiers.</li></ul></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">How We Use Information</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li>Provide and maintain the game</li><li>Leaderboards and competitive features</li><li>Process purchases and subscriptions</li><li>Improve the app and show ads (unless BlinkPass is active)</li></ul></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Advertising</h2><p class="text-white/60">We use Google AdMob. You can limit ad tracking in device settings. <a href="https://policies.google.com/privacy" class="text-blink-cyan hover:underline" target="_blank" rel="noopener">Google Privacy Policy</a></p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Third-Party Services</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li>Google Firebase</li><li>Google AdMob</li><li>RevenueCat</li><li>Apple / Google Sign-In</li></ul></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Your Rights</h2><p class="text-white/60">Delete your account in-app: <strong class="text-white/80">Profile → Delete Account</strong>.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Contact</h2><p class="text-white/60"><a href="mailto:onurgumus725@gmail.com" class="text-blink-cyan">onurgumus725@gmail.com</a></p></section>
+    </article>
+
+    <article data-lang-panel="tr" class="hidden prose prose-invert max-w-none space-y-8 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 backdrop-blur-sm">
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Giriş</h2><p class="text-white/60 leading-relaxed">Blink4! gizliliğinizi korumayı taahhüt eder. Bu politika verilerinizi nasıl topladığımızı ve kullandığımızı açıklar.</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Toplanan Veriler</h2><ul class="list-disc pl-5 text-white/60 space-y-2"><li>Hesap: e-posta ve görünen ad</li><li>Oyun verileri: skor, lig, başarılar</li><li>Cihaz bilgileri</li></ul></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">Kullanım</h2><p class="text-white/60">Oyun hizmeti, liderlik tablosu, satın almalar ve reklamlar (BlinkPass yoksa).</p></section>
+      <section><h2 class="font-display text-blink-cyan text-lg mb-3">İletişim</h2><p class="text-white/60"><a href="mailto:onurgumus725@gmail.com" class="text-blink-cyan">onurgumus725@gmail.com</a></p></section>
+    </article>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <a href="index.html" class="brand"><img src="assets/images/icon.png" alt="" width="28" height="28"><span>BLINK4!</span></a>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="mailto:onurgumus725@gmail.com">Contact</a>
-      </div>
-      <p class="copyright">© 2026 Onur Gümüş</p>
-    </div>
+  <footer class="border-t border-white/5 py-8 text-center text-sm text-white/30">
+    <a href="index.html" class="hover:text-blink-cyan">← Back to Blink4!</a>
   </footer>
-
   <script src="assets/js/site.js"></script>
 </body>
 </html>
