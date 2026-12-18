@@ -10,6 +10,10 @@ Static site for [blink4app.com](https://blink4app.com) (GitHub Pages).
 | `privacy.html` | `/privacy.html` |
 | `terms.html` | `/terms.html` |
 
+## Contact
+
+- `mail@blink4app.com`
+
 ## Deploy
 
 ```bash

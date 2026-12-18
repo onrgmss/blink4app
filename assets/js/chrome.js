@@ -1,5 +1,6 @@
 (() => {
-  const APP_STORE = 'https://apps.apple.com/app/blink4/id6741188837';
+  const APP_STORE = 'https://apps.apple.com/app/id6758837068';
+  const CONTACT_EMAIL = 'mail@blink4app.com';
 
   function link(href, label, key, active, extra = '') {
     const on = active === key;
@@ -73,6 +74,7 @@
           <div class="flex flex-wrap justify-center gap-6">
             <a href="privacy.html" class="hover:text-blink-cyan transition">Privacy</a>
             <a href="terms.html" class="hover:text-blink-cyan transition">Terms</a>
+            <a href="mailto:${CONTACT_EMAIL}" class="hover:text-blink-cyan transition">Contact</a>
             <a href="${APP_STORE}" class="hover:text-blink-cyan transition">App Store</a>
           </div>
           <p>© 2026 Onur Gümüş</p>
