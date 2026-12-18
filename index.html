@@ -1,270 +1,69 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blink4! — See it. Remember it. Type it.</title>
-  <meta name="description" content="The ultimate memory reflex game. BLINK League, live duels, daily challenges. Download on iOS.">
-  <meta property="og:title" content="Blink4!">
-  <meta property="og:description" content="See the number. Remember it. Type it.">
-  <meta property="og:url" content="https://blink4app.com">
-  <meta property="og:image" content="https://blink4app.com/assets/images/icon.png">
-  <link rel="icon" href="assets/images/icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            blink: {
-              bg: '#07070c',
-              surface: '#12121c',
-              cyan: '#00f5d4',
-              pink: '#ff006e',
-              violet: '#8338ec',
-              gold: '#ffd84d',
-            },
-          },
-          fontFamily: {
-            display: ['Orbitron', 'sans-serif'],
-            headline: ['Syne', 'sans-serif'],
-            body: ['Inter', 'sans-serif'],
-          },
-          boxShadow: {
-            neon: '0 0 40px rgba(0, 245, 212, 0.35), 0 0 80px rgba(131, 56, 236, 0.15)',
-            'neon-pink': '0 0 50px rgba(255, 0, 110, 0.25)',
-          },
-          backgroundImage: {
-            'grid-glow': 'linear-gradient(rgba(0,245,212,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,212,0.04) 1px, transparent 1px)',
-          },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="assets/css/effects.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blink4: Number Memory Game for iPhone and iPad</title>
+<meta name="description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.">
+<link rel="canonical" href="https://blink4app.com/">
+<meta name="apple-itunes-app" content="app-id=6758837068">
+<meta name="theme-color" content="#150b31">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blink4">
+<meta property="og:title" content="Blink4: Number Memory Game for iPhone and iPad">
+<meta property="og:description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.">
+<meta property="og:url" content="https://blink4app.com/">
+<meta property="og:image" content="https://blink4app.com/assets/img/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/icon-48.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/rubik-900.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="alternate" hreflang="en" href="https://blink4app.com/">
+<link rel="alternate" hreflang="tr" href="https://blink4app.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://blink4app.com/">
+<script>try{if(!localStorage.getItem('lang')&&navigator.language.toLowerCase().startsWith('tr'))location.replace('/tr/'+location.search+location.hash)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Blink4","operatingSystem":"iOS","applicationCategory":"GameApplication","inLanguage":["en","tr"],"url":"https://blink4app.com/","installUrl":"https://apps.apple.com/app/id6758837068","image":"https://blink4app.com/assets/img/icon.webp","description":"A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
-<body data-page="home" class="bg-blink-bg text-white font-body antialiased overflow-x-hidden">
-  <div id="chrome-ambient"></div>
-  <div id="chrome-nav"></div>
-
-  <!-- Hero -->
-  <section class="relative min-h-screen flex items-center pt-24 pb-16 px-5">
-    <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-      <div class="relative z-10">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blink-cyan/20 bg-blink-cyan/5 text-xs font-semibold tracking-wide text-blink-cyan mb-8" data-lang="en">
-          <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blink-cyan opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-blink-cyan"></span></span>
-          LIVE ON iOS — ANDROID INCOMING
-        </div>
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blink-cyan/20 bg-blink-cyan/5 text-xs font-semibold tracking-wide text-blink-cyan mb-8 hidden" data-lang="tr">
-          <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blink-cyan opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-blink-cyan"></span></span>
-          iOS'TA YAYINDA — ANDROID YAKINDA
-        </div>
-
-        <h1 class="font-headline font-extrabold text-[clamp(3rem,11vw,6.5rem)] leading-[0.92] tracking-tight mb-6">
-          <span class="block text-white/90" data-lang="en">Don't</span>
-          <span class="block text-white/90 hidden" data-lang="tr">Sakın</span>
-          <span class="block shimmer-text bg-gradient-to-r from-blink-cyan via-white to-blink-pink bg-clip-text text-transparent" data-lang="en">BLINK.</span>
-          <span class="block shimmer-text bg-gradient-to-r from-blink-cyan via-white to-blink-pink bg-clip-text text-transparent hidden" data-lang="tr">KIRPMA.</span>
-        </h1>
-
-        <p class="text-lg md:text-xl text-white/55 max-w-lg leading-relaxed mb-10" data-lang="en">
-          A number flashes for a heartbeat — then it's gone. Type it from memory. Climb <strong class="text-white">BLINK League</strong>, crush duels, own the leaderboard.
-        </p>
-        <p class="text-lg md:text-xl text-white/55 max-w-lg leading-relaxed mb-10 hidden" data-lang="tr">
-          Sayı bir anlığına parlar — sonra yok olur. Hafızandan yaz. <strong class="text-white">BLINK Lig</strong>'de yüksel, düellolarda kazan, tabloyu ele geçir.
-        </p>
-
-        <div class="flex flex-wrap gap-4 mb-12">
-          <a href="https://apps.apple.com/app/id6758837068" class="group inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-blink-cyan to-teal-300 text-black font-bold shadow-neon hover:shadow-neon-pink hover:scale-[1.03] transition-all">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            App Store
-          </a>
-          <a href="#modes" class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl border border-white/10 bg-white/5 text-white/80 font-semibold hover:border-blink-cyan/40 hover:bg-white/10 transition">
-            <span data-lang="en">Explore modes</span>
-            <span class="hidden" data-lang="tr">Modları keşfet</span>
-            <span class="text-blink-cyan">→</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl">
-          <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-center backdrop-blur-sm">
-            <div class="font-display text-2xl text-blink-cyan font-bold">60s</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1" data-lang="en">Classic</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1 hidden" data-lang="tr">Klasik</div>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-center backdrop-blur-sm">
-            <div class="text-2xl">⚔️</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1" data-lang="en">Duels</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1 hidden" data-lang="tr">Düello</div>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-center backdrop-blur-sm">
-            <div class="text-2xl">🏆</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1">BLINK League</div>
-          </div>
-          <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4 text-center backdrop-blur-sm">
-            <div class="font-display text-lg text-blink-gold font-bold">TR/EN</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1" data-lang="en">Bilingual</div>
-            <div class="text-[10px] uppercase tracking-widest text-white/40 mt-1 hidden" data-lang="tr">İki dil</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero visual -->
-      <div class="relative flex justify-center lg:justify-end">
-        <div class="float-card relative w-full max-w-md">
-          <div class="absolute -inset-4 bg-gradient-to-br from-blink-cyan/20 via-blink-violet/10 to-blink-pink/20 rounded-[2rem] blur-2xl"></div>
-          <div class="glow-ring relative rounded-[2rem] bg-blink-surface/80 border border-white/10 backdrop-blur-2xl p-8 md:p-10 shadow-2xl">
-            <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/35 mb-8">
-              <span>BLINK4</span>
-              <span class="text-blink-cyan animate-pulse">● REC</span>
-            </div>
-            <p class="text-center text-sm text-white/45 mb-4" data-lang="en">Memorize before it vanishes</p>
-            <p class="text-center text-sm text-white/45 mb-4 hidden" data-lang="tr">Kaybolmadan hatırla</p>
-            <div class="relative py-8 mb-8">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-48 h-48 rounded-full bg-blink-cyan/10 blur-3xl"></div>
-              </div>
-              <p data-digit-display class="digit-flash relative text-center font-display font-black text-[clamp(2.5rem,10vw,4.5rem)] tracking-[0.35em] text-blink-cyan drop-shadow-[0_0_30px_rgba(0,245,212,0.5)]">4829</p>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div class="rounded-xl bg-black/30 border border-blink-cyan/20 p-3 text-center">
-                <div class="font-display text-[10px] text-blink-cyan tracking-widest">SEE</div>
-                <div class="text-[11px] text-white/40 mt-1">0.4s</div>
-              </div>
-              <div class="rounded-xl bg-black/30 border border-blink-violet/20 p-3 text-center">
-                <div class="font-display text-[10px] text-blink-violet tracking-widest">HOLD</div>
-                <div class="text-[11px] text-white/40 mt-1">🧠</div>
-              </div>
-              <div class="rounded-xl bg-black/30 border border-blink-pink/20 p-3 text-center">
-                <div class="font-display text-[10px] text-blink-pink tracking-widest">TYPE</div>
-                <div class="text-[11px] text-white/40 mt-1">⌨️</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/25 text-xs animate-bounce">
-      <span data-lang="en">Scroll</span>
-      <span class="hidden" data-lang="tr">Kaydır</span>
-      <span>↓</span>
-    </div>
-  </section>
-
-  <!-- Gameplay loop -->
-  <section id="game" class="py-24 px-5">
-    <div class="max-w-7xl mx-auto">
-      <div class="reveal text-center mb-16">
-        <p class="text-blink-cyan text-xs font-bold tracking-[0.3em] uppercase mb-3" data-lang="en">Core loop</p>
-        <p class="text-blink-cyan text-xs font-bold tracking-[0.3em] uppercase mb-3 hidden" data-lang="tr">Oyun döngüsü</p>
-        <h2 class="font-headline text-4xl md:text-5xl font-bold" data-lang="en">Three beats. Zero mercy.</h2>
-        <h2 class="font-headline text-4xl md:text-5xl font-bold hidden" data-lang="tr">Üç adım. Sıfır tolerans.</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="reveal group relative rounded-3xl border border-white/8 bg-gradient-to-b from-white/[0.06] to-transparent p-8 overflow-hidden hover:border-blink-cyan/30 transition duration-500">
-          <div class="absolute top-0 right-0 font-display text-8xl font-black text-white/[0.03] -mr-4 -mt-4">01</div>
-          <div class="w-14 h-14 rounded-2xl bg-blink-cyan/10 border border-blink-cyan/25 flex items-center justify-center text-2xl mb-6 group-hover:shadow-neon transition">👁️</div>
-          <h3 class="font-display text-xl text-blink-cyan mb-3">SEE</h3>
-          <p class="text-white/50 leading-relaxed" data-lang="en">Digits burn onto the screen — then vanish. Miss the flash, miss the round.</p>
-          <p class="text-white/50 leading-relaxed hidden" data-lang="tr">Haneler ekrana kazınır — sonra silinir. Flaşı kaçırırsan turu kaçırırsın.</p>
-        </article>
-        <article class="reveal group relative rounded-3xl border border-white/8 bg-gradient-to-b from-white/[0.06] to-transparent p-8 overflow-hidden hover:border-blink-violet/30 transition duration-500" style="transition-delay: 0.1s">
-          <div class="absolute top-0 right-0 font-display text-8xl font-black text-white/[0.03] -mr-4 -mt-4">02</div>
-          <div class="w-14 h-14 rounded-2xl bg-blink-violet/10 border border-blink-violet/25 flex items-center justify-center text-2xl mb-6 group-hover:shadow-neon-pink transition">🧠</div>
-          <h3 class="font-display text-xl text-blink-violet mb-3">MEMORIZE</h3>
-          <p class="text-white/50 leading-relaxed" data-lang="en">Sequences grow. Pressure builds. Your brain is the only power-up that matters.</p>
-          <p class="text-white/50 leading-relaxed hidden" data-lang="tr">Sıralar uzar. Baskı artar. Tek gerçek güç kaynağın hafızan.</p>
-        </article>
-        <article class="reveal group relative rounded-3xl border border-white/8 bg-gradient-to-b from-white/[0.06] to-transparent p-8 overflow-hidden hover:border-blink-pink/30 transition duration-500" style="transition-delay: 0.2s">
-          <div class="absolute top-0 right-0 font-display text-8xl font-black text-white/[0.03] -mr-4 -mt-4">03</div>
-          <div class="w-14 h-14 rounded-2xl bg-blink-pink/10 border border-blink-pink/25 flex items-center justify-center text-2xl mb-6 group-hover:shadow-neon-pink transition">⚡</div>
-          <h3 class="font-display text-xl text-blink-pink mb-3">TYPE</h3>
-          <p class="text-white/50 leading-relaxed" data-lang="en">One wrong digit can end the run — or cost you precious seconds in daily mode.</p>
-          <p class="text-white/50 leading-relaxed hidden" data-lang="tr">Tek yanlış hane koşuyu bitirebilir — ya da günlük modda saniyelerine mal olur.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modes bento -->
-  <section id="modes" class="py-24 px-5 relative">
-    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blink-violet/5 to-transparent pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto relative">
-      <div class="reveal mb-14">
-        <p class="text-blink-pink text-xs font-bold tracking-[0.3em] uppercase mb-3">Game modes</p>
-        <h2 class="font-headline text-4xl md:text-5xl font-bold max-w-2xl" data-lang="en">One skill. Many ways to prove it.</h2>
-        <h2 class="font-headline text-4xl md:text-5xl font-bold max-w-2xl hidden" data-lang="tr">Tek beceri. Kanıtlamanın birçok yolu.</h2>
-      </div>
-
-      <div class="grid md:grid-cols-12 gap-4 auto-rows-[minmax(140px,auto)]">
-        <div class="reveal md:col-span-7 rounded-3xl border border-white/10 bg-gradient-to-br from-blink-cyan/10 via-blink-surface to-black p-8 md:p-10 relative overflow-hidden group">
-          <div class="absolute -right-8 -bottom-8 text-[120px] opacity-10 group-hover:opacity-20 transition">🏆</div>
-          <h3 class="font-display text-2xl text-blink-cyan mb-2">BLINK League</h3>
-          <p class="text-white/55 max-w-md" data-lang="en">Weekly trophies. Division rivals. Promotion runs that actually mean something.</p>
-          <p class="text-white/55 max-w-md hidden" data-lang="tr">Haftalık kupalar. Bölüm rakipleri. Gerçekten anlamı olan terfi yarışları.</p>
-        </div>
-        <div class="reveal md:col-span-5 rounded-3xl border border-white/10 bg-gradient-to-br from-blink-pink/10 to-blink-surface p-8 relative overflow-hidden">
-          <h3 class="font-display text-xl text-blink-pink mb-2" data-lang="en">Live Duels</h3>
-          <h3 class="font-display text-xl text-blink-pink mb-2 hidden" data-lang="tr">Canlı Düello</h3>
-          <p class="text-white/50 text-sm" data-lang="en">60 seconds. Same seed. Winner takes trophies.</p>
-          <p class="text-white/50 text-sm hidden" data-lang="tr">60 saniye. Aynı sayılar. Kazanan kupa alır.</p>
-        </div>
-        <div class="reveal md:col-span-4 rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <h3 class="font-display text-lg mb-2" data-lang="en">Daily Challenge</h3>
-          <h3 class="font-display text-lg mb-2 hidden" data-lang="tr">Günlük Meydan Okuma</h3>
-          <p class="text-white/45 text-sm" data-lang="en">Everyone plays the same numbers. Pure fairness.</p>
-          <p class="text-white/45 text-sm hidden" data-lang="tr">Herkes aynı sayıları oynar. Tam adalet.</p>
-        </div>
-        <div class="reveal md:col-span-4 rounded-3xl border border-blink-gold/20 bg-gradient-to-br from-blink-gold/10 to-transparent p-8">
-          <h3 class="font-display text-lg text-blink-gold mb-2">BlinkPass</h3>
-          <p class="text-white/45 text-sm" data-lang="en">Ad-free. Daily gems. Gold name. Double quest rewards.</p>
-          <p class="text-white/45 text-sm hidden" data-lang="tr">Reklamsız. Günlük elmas. Altın isim. Çift görev ödülü.</p>
-        </div>
-        <div class="reveal md:col-span-4 rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <h3 class="font-display text-lg mb-2" data-lang="en">Boosts &amp; Gems</h3>
-          <h3 class="font-display text-lg mb-2 hidden" data-lang="tr">Boost &amp; Elmas</h3>
-          <p class="text-white/45 text-sm" data-lang="en">Slow-mo, second chance, trophy boost — stack your strategy.</p>
-          <p class="text-white/45 text-sm hidden" data-lang="tr">Yavaşlatma, ikinci şans, trophy boost — stratejini kur.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="download" class="py-28 px-5">
-    <div class="max-w-4xl mx-auto reveal">
-      <div class="relative rounded-[2.5rem] overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-blink-cyan/20 via-blink-violet/20 to-blink-pink/20"></div>
-        <div class="absolute inset-[1px] rounded-[2.5rem] bg-blink-bg/90 backdrop-blur-xl"></div>
-        <div class="relative px-8 py-16 md:py-20 text-center">
-          <h2 class="font-headline text-4xl md:text-5xl font-bold mb-4" data-lang="en">Your reflexes are waiting.</h2>
-          <h2 class="font-headline text-4xl md:text-5xl font-bold mb-4 hidden" data-lang="tr">Reflekslerin bekliyor.</h2>
-          <p class="text-white/50 mb-10 max-w-lg mx-auto" data-lang="en">Download free on the App Store. No account required to start — guest play included.</p>
-          <p class="text-white/50 mb-10 max-w-lg mx-auto hidden" data-lang="tr">App Store'dan ücretsiz indir. Başlamak için hesap şart değil — misafir oyunu var.</p>
-          <a href="https://apps.apple.com/app/id6758837068" class="inline-flex items-center gap-4 px-8 py-5 rounded-2xl bg-white text-black font-bold text-lg hover:scale-105 transition shadow-[0_0_60px_rgba(0,245,212,0.3)]">
-            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            <div class="text-left"><div class="text-xs font-medium opacity-60">Download on the</div><div>App Store</div></div>
-          </a>
-          <p class="mt-8 text-xs text-white/30">
-            <a href="privacy.html" class="hover:text-blink-cyan">Privacy</a>
-            ·
-            <a href="terms.html" class="hover:text-blink-cyan">Terms of Use</a>
-            ·
-            <a href="mailto:mail@blink4app.com" class="hover:text-blink-cyan">Contact</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div id="chrome-footer"></div>
-
-  <script src="assets/js/chrome.js"></script>
-  <script>blink4Chrome.init()</script>
-  <script src="assets/js/site.js"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/img/logo.webp" alt="Blink4" width="660" height="200"></a>
+<nav><a href="#tower">Tower</a><a href="#map">Map</a><a href="#ranking">Ranking</a><a href="#faq">Questions</a></nav>
+<a class="lang" href="/tr/" hreflang="tr" lang="tr" data-setlang="tr">Türkçe</a>
+<a class="btn small" href="https://apps.apple.com/app/id6758837068">Get the app</a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="head"><h1 class="ink">Don't<br><b>blink.</b></h1><p>A number flashes and it is gone. Type what you remember. How many digits can you hold?</p></div>
+<div class="demo" role="group" aria-label="Play a short Blink4 game">
+<div class="stage"><div class="pips" aria-hidden="true"><i class="now"></i><i></i><i></i></div><div class="body"><p class="say ink">Ready? One look is all you get.</p><button class="btn" type="button" data-start>Start</button></div><p class="skip" role="status"></p></div>
+<div class="keys"><button type="button" data-k="1" disabled>1</button><button type="button" data-k="2" disabled>2</button><button type="button" data-k="3" disabled>3</button><button type="button" data-k="4" disabled>4</button><button type="button" data-k="5" disabled>5</button><button type="button" data-k="6" disabled>6</button><button type="button" data-k="7" disabled>7</button><button type="button" data-k="8" disabled>8</button><button type="button" data-k="9" disabled>9</button><button type="button" data-k="0" disabled>0</button><button type="button" class="wide" data-k="del" disabled>Delete</button></div>
+<script type="application/json" id="demo-text">{"what":"What was it?","fast":"LIGHTNING!","good":"GREAT!","ok":"GOT IT!","miss":"Missed it!","was":"It was","again":"Try again","win":"Three for three. Now climb the tower.","more":"Try 7 digits","legend":"7 digits? You belong at the top.","get":"Get the app","url":"https://apps.apple.com/app/id6758837068"}</script>
+</div>
+<div class="cta"><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it free on the App Store</a><p class="note">For iPhone and iPad. No sign-up needed, start as a guest.</p></div>
+</div></div>
+<section class="tower" id="tower"><div class="wrap">
+<div class="grid">
+<div class="poster"><img src="/assets/img/tower.webp" alt="The seven-floor Blink4 tower at night" width="860" height="1320" loading="lazy" decoding="async"></div>
+<div><h2 class="ink">Seven floors.<br>Each one faster.</h2><p class="lead">Start with four digits and plenty of time. By the top you get six digits and about two thirds of a second.</p>
+<ol class="floors"><li value="7" style="--c:#f4f1ff;--w:64%"><b>7</b><b>LEGEND</b><span>6 digits, 0.68 s</span></li><li value="6" style="--c:#ffd23f;--w:70%"><b>6</b><b>MASTER</b><span>6 digits, 1.05–0.72 s</span></li><li value="5" style="--c:#ff9c5a;--w:76%"><b>5</b><b>MEMORY</b><span>5 digits, 0.66–0.48 s</span></li><li value="4" style="--c:#ff6fa6;--w:82%"><b>4</b><b>EAGLE</b><span>5 digits, 0.95–0.70 s</span></li><li value="3" style="--c:#b48aff;--w:88%"><b>3</b><b>SHARP</b><span>4 digits, 0.55–0.42 s</span></li><li value="2" style="--c:#3ad1ff;--w:94%"><b>2</b><b>LOOKOUT</b><span>4 digits, 0.72–0.58 s</span></li><li value="1" style="--c:#00f5d4;--w:100%"><b>1</b><b>APPRENTICE</b><span>4 digits, 0.90–0.75 s</span></li></ol></div>
+</div>
+<div class="pot"><div><h3 class="big ink">Bank it, or risk it?</h3><p class="lead">From floor 2 your points pile up in the Pot, and the multiplier climbs to ×3. One wrong digit and the Pot bursts. You decide when to bank.</p></div><div class="phone"><img src="/assets/img/pot-en.webp" alt="Blink4 Tower screen with points waiting in the Pot" width="590" height="1279" loading="lazy" decoding="async"></div></div>
+</div></section>
+<section id="map">
+<div class="wrap"><h2 class="ink">12 worlds, 120 levels</h2><p class="lead">Three stars on every level, a boss at the top of every world, and a chest behind it.</p></div>
+<ul class="worlds" tabindex="0" aria-label="12 worlds, 120 levels"><li><img src="/assets/img/world-1.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>APPRENTICE</strong>Levels 1–10</div></li><li><img src="/assets/img/world-2.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>LOOKOUT</strong>Levels 11–20</div></li><li><img src="/assets/img/world-3.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>SHARP</strong>Levels 21–30</div></li><li><img src="/assets/img/world-4.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>EAGLE</strong>Levels 31–40</div></li><li><img src="/assets/img/world-5.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>MEMORY</strong>Levels 41–50</div></li><li><img src="/assets/img/world-6.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>MASTER</strong>Levels 51–60</div></li><li><img src="/assets/img/world-7.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>EXPLORER</strong>Levels 61–70</div></li><li><img src="/assets/img/world-8.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>HUNTER</strong>Levels 71–80</div></li><li><img src="/assets/img/world-9.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>WIZARD</strong>Levels 81–90</div></li><li><img src="/assets/img/world-10.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>CHAMPION</strong>Levels 91–100</div></li><li><img src="/assets/img/world-11.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>SAGE</strong>Levels 101–110</div></li><li><img src="/assets/img/world-12.webp" alt="" width="430" height="660" loading="lazy" decoding="async"><div><strong>ORACLE</strong>Levels 111–120</div></li></ul>
+<div class="wrap"><h3 class="big ink gamesh">Six ways to test your memory</h3>
+<ul class="games"><li><div class="tab" aria-hidden="true"><span class="ink">4821</span></div><h4>Numbers</h4><p>See it, then type it.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/g_0.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/g_1.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/g_2.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Gems</h4><p>Tap them in the order they lit up.</p></li><li><div class="tab" aria-hidden="true"><span class="box"><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i></span></div><h4>Boxes</h4><p>Find every box that lit up.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_bolt.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_apple.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_clover.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Pictures</h4><p>Pick the ones you just saw.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_moon.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_anchor.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i>?</i></div><h4>Missing</h4><p>One of them is gone. Which?</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_rocket.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><b>→</b><i><img src="/assets/img/p_umbrella.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Changed</h4><p>Something is different. Spot it.</p></li></ul></div>
+</section>
+<section class="board" id="ranking"><div class="wrap grid"><div class="phone"><img src="/assets/img/board-en.webp" alt="Blink4 leaderboard with a three-place podium" width="590" height="1279" loading="lazy" decoding="async"></div><div><h2 class="ink">See who remembers more</h2><p class="lead">The Tower and the Map each have their own world ranking. Tap any player to see their best floor, stars and crowns.</p></div></div></section>
+<section id="faq"><div class="wrap"><div class="faq"><h2 class="ink">Questions</h2><div><details><summary>Is Blink4 free?</summary><p>Yes. You can play all of it for free. There are ads, optional gem packs, and an optional subscription called BlinkPass that removes ads.</p></details><details><summary>Do I need an account?</summary><p>No. Start as a guest and play right away. Sign in later with Apple, Google or email if you want to keep your progress on another device.</p></details><details><summary>Is there an Android version?</summary><p>Not yet. Blink4 is on iPhone and iPad for now, and Android is planned.</p></details><details><summary>How do I delete my account?</summary><p>In the app, open Profile and tap Delete Account at the bottom. It cannot be undone.</p></details><details><summary>I found a problem. Where do I write?</summary><p>Open Profile and tap Feedback in the app, or write to <a href="mailto:mail@blink4app.com">mail@blink4app.com</a>.</p></details></div></div></div></section>
+<section class="last"><div class="wrap"><img src="/assets/img/icon.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><h2 class="ink">How high can you climb?</h2><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it free on the App Store</a></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Blink4</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:mail@blink4app.com">Contact: mail@blink4app.com</a></div></footer>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

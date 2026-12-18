@@ -1,32 +1,18 @@
-# Blink4! Website
+# Blink4 web sitesi
 
-Static site for [blink4app.com](https://blink4app.com) (GitHub Pages).
+[blink4app.com](https://blink4app.com), GitHub Pages ile `main` dalından yayınlanır.
 
-## Pages
+| Adres | Dosya |
+|---|---|
+| `/` | `index.html` (İngilizce) |
+| `/tr/` | `tr/index.html` (Türkçe) |
+| `/privacy`, `/terms` | `privacy.html`, `terms.html` (iki dil bir arada) |
 
-| File | URL |
-|------|-----|
-| `index.html` | `/` |
-| `privacy.html` | `/privacy.html` |
-| `terms.html` | `/terms.html` |
+HTML dosyalarını elle değiştirme, üretiliyorlar:
 
-## Contact
+1. Metinler: `tools/text.mjs`. Görünüm: `assets/css/site.css`. Sayfadaki mini oyun: `assets/js/site.js`.
+2. `node tools/build.mjs`
+3. Commit ve `main`'e push. 1–2 dakikada yayına girer.
 
-- `mail@blink4app.com`
-
-## Deploy
-
-```bash
-git add .
-git commit -m "Update website design and legal pages"
-git push origin main
-```
-
-GitHub Pages publishes from `main` within ~1–2 minutes.
-
-## App Store links
-
-- Privacy: `https://blink4app.com/privacy.html`
-- Terms (EULA): `https://blink4app.com/terms.html`
-
-Add both URLs to your App Store description and App Information.
+`app-ads.txt` AdMob için gerekli, silme.
+İletişim: mail@blink4app.com
