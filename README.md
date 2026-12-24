@@ -6,6 +6,7 @@
 |---|---|
 | `/` | `index.html` (İngilizce) |
 | `/tr/` | `tr/index.html` (Türkçe) |
+| `/get` | `get.html` (telefona göre doğru mağazaya gönderir; `?s=tiktok_en` ile kaynak adı eklenir) |
 | `/privacy`, `/terms` | `privacy.html`, `terms.html` (iki dil bir arada) |
 
 HTML dosyalarını elle değiştirme, üretiliyorlar:

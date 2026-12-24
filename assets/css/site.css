@@ -124,6 +124,9 @@ footer span{margin-right:auto}
 .legal ul{list-style:disc;padding-left:1.25rem;display:grid;gap:.45rem;margin-top:.6rem}
 .legal strong{color:var(--text)}
 .btn.push{margin-left:auto}
+.stores{display:flex;flex-wrap:wrap;gap:1rem}
+.last .stores{justify-content:center;margin-top:2rem}
+.last .stores .btn{margin-top:0}
 .lost{min-height:70vh;display:grid;place-items:center;padding:3rem 1.25rem}
 .lost h1{font-size:clamp(2.2rem,7vw,4rem)}
 .lost p{margin-top:1.2rem}

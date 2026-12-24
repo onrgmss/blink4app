@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blink4: Number Memory Game for iPhone and iPad</title>
-<meta name="description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.">
+<title>Blink4: Number Memory Game for iPhone and Android</title>
+<meta name="description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store and Google Play.">
 <link rel="canonical" href="https://blink4app.com/">
 <meta name="apple-itunes-app" content="app-id=6758837068">
 <meta name="theme-color" content="#150b31">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blink4">
-<meta property="og:title" content="Blink4: Number Memory Game for iPhone and iPad">
-<meta property="og:description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.">
+<meta property="og:title" content="Blink4: Number Memory Game for iPhone and Android">
+<meta property="og:description" content="A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store and Google Play.">
 <meta property="og:url" content="https://blink4app.com/">
 <meta property="og:image" content="https://blink4app.com/assets/img/share-en.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <link rel="alternate" hreflang="tr" href="https://blink4app.com/tr/">
 <link rel="alternate" hreflang="x-default" href="https://blink4app.com/">
 <script>try{if(!localStorage.getItem('lang')&&navigator.language.toLowerCase().startsWith('tr'))location.replace('/tr/'+location.search+location.hash)}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Blink4","operatingSystem":"iOS","applicationCategory":"GameApplication","inLanguage":["en","tr"],"url":"https://blink4app.com/","installUrl":"https://apps.apple.com/app/id6758837068","image":"https://blink4app.com/assets/img/icon.webp","description":"A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Blink4","operatingSystem":"iOS, Android","applicationCategory":"GameApplication","inLanguage":["en","tr"],"url":"https://blink4app.com/","installUrl":"https://blink4app.com/get","image":"https://blink4app.com/assets/img/icon.webp","description":"A number flashes and it is gone. Type what you remember. Climb a 7-floor tower and clear 120 memory levels. Free on the App Store and Google Play.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 <a class="logo" href="/"><img src="/assets/img/logo.webp" alt="Blink4" width="660" height="200"></a>
 <nav><a href="#tower">Tower</a><a href="#map">Map</a><a href="#ranking">Ranking</a><a href="#faq">Questions</a></nav>
 <a class="lang" href="/tr/" hreflang="tr" lang="tr" data-setlang="tr">Türkçe</a>
-<a class="btn small" href="https://apps.apple.com/app/id6758837068">Get the app</a>
+<a class="btn small" href="/get">Get the app</a>
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
@@ -41,9 +41,9 @@
 <div class="demo" role="group" aria-label="Play a short Blink4 game">
 <div class="stage"><div class="pips" aria-hidden="true"><i class="now"></i><i></i><i></i></div><div class="body"><p class="say ink">Ready? One look is all you get.</p><button class="btn" type="button" data-start>Start</button></div><p class="skip" role="status"></p></div>
 <div class="keys"><button type="button" data-k="1" disabled>1</button><button type="button" data-k="2" disabled>2</button><button type="button" data-k="3" disabled>3</button><button type="button" data-k="4" disabled>4</button><button type="button" data-k="5" disabled>5</button><button type="button" data-k="6" disabled>6</button><button type="button" data-k="7" disabled>7</button><button type="button" data-k="8" disabled>8</button><button type="button" data-k="9" disabled>9</button><button type="button" data-k="0" disabled>0</button><button type="button" class="wide" data-k="del" disabled>Delete</button></div>
-<script type="application/json" id="demo-text">{"what":"What was it?","fast":"LIGHTNING!","good":"GREAT!","ok":"GOT IT!","miss":"Missed it!","was":"It was","again":"Try again","win":"Three for three. Now climb the tower.","more":"Try 7 digits","legend":"7 digits? You belong at the top.","get":"Get the app","url":"https://apps.apple.com/app/id6758837068"}</script>
+<script type="application/json" id="demo-text">{"what":"What was it?","fast":"LIGHTNING!","good":"GREAT!","ok":"GOT IT!","miss":"Missed it!","was":"It was","again":"Try again","win":"Three for three. Now climb the tower.","more":"Try 7 digits","legend":"7 digits? You belong at the top.","get":"Get the app","url":"/get"}</script>
 </div>
-<div class="cta"><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it free on the App Store</a><p class="note">For iPhone and iPad. No sign-up needed, start as a guest.</p></div>
+<div class="cta"><div class="stores"><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it on the App Store</a><a class="btn mint" href="https://play.google.com/store/apps/details?id=com.blink4.app">Get it on Google Play</a></div><p class="note">Free on iPhone, iPad and Android. No sign-up needed, start as a guest.</p></div>
 </div></div>
 <section class="tower" id="tower"><div class="wrap">
 <div class="grid">
@@ -60,8 +60,8 @@
 <ul class="games"><li><div class="tab" aria-hidden="true"><span class="ink">4821</span></div><h4>Numbers</h4><p>See it, then type it.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/g_0.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/g_1.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/g_2.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Gems</h4><p>Tap them in the order they lit up.</p></li><li><div class="tab" aria-hidden="true"><span class="box"><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i><i></i><i class="lit"></i><i></i></span></div><h4>Boxes</h4><p>Find every box that lit up.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_bolt.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_apple.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_clover.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Pictures</h4><p>Pick the ones you just saw.</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_moon.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i><img src="/assets/img/p_anchor.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><i>?</i></div><h4>Missing</h4><p>One of them is gone. Which?</p></li><li><div class="tab" aria-hidden="true"><i><img src="/assets/img/p_rocket.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><b>→</b><i><img src="/assets/img/p_umbrella.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i></div><h4>Changed</h4><p>Something is different. Spot it.</p></li></ul></div>
 </section>
 <section class="board" id="ranking"><div class="wrap grid"><div class="phone"><img src="/assets/img/board-en.webp" alt="Blink4 leaderboard with a three-place podium" width="590" height="1279" loading="lazy" decoding="async"></div><div><h2 class="ink">See who remembers more</h2><p class="lead">The Tower and the Map each have their own world ranking. Tap any player to see their best floor, stars and crowns.</p></div></div></section>
-<section id="faq"><div class="wrap"><div class="faq"><h2 class="ink">Questions</h2><div><details><summary>Is Blink4 free?</summary><p>Yes. You can play all of it for free. There are ads, optional gem packs, and an optional subscription called BlinkPass that removes ads.</p></details><details><summary>Do I need an account?</summary><p>No. Start as a guest and play right away. Sign in later with Apple, Google or email if you want to keep your progress on another device.</p></details><details><summary>Is there an Android version?</summary><p>Not yet. Blink4 is on iPhone and iPad for now, and Android is planned.</p></details><details><summary>How do I delete my account?</summary><p>In the app, open Profile and tap Delete Account at the bottom. It cannot be undone.</p></details><details><summary>I found a problem. Where do I write?</summary><p>Open Profile and tap Feedback in the app, or write to <a href="mailto:mail@blink4app.com">mail@blink4app.com</a>.</p></details></div></div></div></section>
-<section class="last"><div class="wrap"><img src="/assets/img/icon.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><h2 class="ink">How high can you climb?</h2><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it free on the App Store</a></div></section>
+<section id="faq"><div class="wrap"><div class="faq"><h2 class="ink">Questions</h2><div><details><summary>Is Blink4 free?</summary><p>Yes. You can play all of it for free. There are ads, optional gem packs, and an optional subscription called BlinkPass that removes ads.</p></details><details><summary>Do I need an account?</summary><p>No. Start as a guest and play right away. Sign in later with Apple, Google or email if you want to keep your progress on another device.</p></details><details><summary>Is there an Android version?</summary><p>Yes. Blink4 is free on Google Play for Android phones, and on the App Store for iPhone and iPad.</p></details><details><summary>How do I delete my account?</summary><p>In the app, open Profile and tap Delete Account at the bottom. It cannot be undone.</p></details><details><summary>I found a problem. Where do I write?</summary><p>Open Profile and tap Feedback in the app, or write to <a href="mailto:mail@blink4app.com">mail@blink4app.com</a>.</p></details></div></div></div></section>
+<section class="last"><div class="wrap"><img src="/assets/img/icon.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><h2 class="ink">How high can you climb?</h2><div class="stores"><a class="btn" href="https://apps.apple.com/app/id6758837068">Get it on the App Store</a><a class="btn mint" href="https://play.google.com/store/apps/details?id=com.blink4.app">Get it on Google Play</a></div></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Blink4</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:mail@blink4app.com">Contact: mail@blink4app.com</a></div></footer>
 <script src="/assets/js/site.js" defer></script>

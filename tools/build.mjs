@@ -5,7 +5,9 @@ import { L, LEGAL, MAIL, UPDATED } from './text.mjs';
 
 const APP_ID = '6758837068';
 const STORE = `https://apps.apple.com/app/id${APP_ID}`;
+const PLAY = 'https://play.google.com/store/apps/details?id=com.blink4.app';
 const SITE = 'https://blink4app.com';
+const GET = '/get'; // telefona gore dogru magazaya gonderir; ?s=tiktok_en gibi kaynak adi eklenebilir
 // Oyundaki src/game/tower.js ile ayni: [hane, ilk flas ms, son flas ms, renk]
 const FLOORS = [[4, 900, 750, '#00f5d4'], [4, 720, 580, '#3ad1ff'], [4, 550, 420, '#b48aff'], [5, 950, 700, '#ff6fa6'], [5, 660, 480, '#ff9c5a'], [6, 1050, 720, '#ffd23f'], [6, 680, 680, '#f4f1ff']];
 
@@ -52,10 +54,12 @@ const footer = (c) => `<footer><div class="wrap"><span>© 2026 Blink4</span><a h
 </html>
 `;
 
+const stores = (c) => `<div class="stores"><a class="btn" href="${STORE}">${c.store}</a><a class="btn mint" href="${PLAY}">${c.play}</a></div>`;
+
 function home(lang) {
   const c = L[lang];
   const url = SITE + c.path;
-  const ld = { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Blink4', operatingSystem: 'iOS', applicationCategory: 'GameApplication', inLanguage: ['en', 'tr'], url, installUrl: STORE, image: `${SITE}/assets/img/icon.webp`, description: c.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+  const ld = { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Blink4', operatingSystem: 'iOS, Android', applicationCategory: 'GameApplication', inLanguage: ['en', 'tr'], url, installUrl: `${SITE}${GET}`, image: `${SITE}/assets/img/icon.webp`, description: c.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
   // Kokte Turkce tarayiciyi /tr/'ye alir; dil dugmesiyle secim yapan kalir.
   const redirect = lang === 'en' ? "<script>try{if(!localStorage.getItem('lang')&&navigator.language.toLowerCase().startsWith('tr'))location.replace('/tr/'+location.search+location.hash)}catch(e){}</script>\n" : '';
   const digit = (k) => `<button type="button" data-k="${k}" disabled>${k}</button>`;
@@ -66,7 +70,7 @@ function home(lang) {
 <a class="logo" href="${c.path}">${img('logo.webp', 'Blink4', 660, 200, false)}</a>
 <nav>${c.nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
 <a class="lang" href="${c.otherPath}" hreflang="${c.other}" lang="${c.other}" data-setlang="${c.other}">${c.otherLabel}</a>
-<a class="btn small" href="${STORE}">${c.get}</a>
+<a class="btn small" href="${GET}">${c.get}</a>
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
@@ -74,9 +78,9 @@ function home(lang) {
 <div class="demo" role="group" aria-label="${c.demoLabel}">
 <div class="stage"><div class="pips" aria-hidden="true"><i class="now"></i><i></i><i></i></div><div class="body"><p class="say ink">${c.ready}</p><button class="btn" type="button" data-start>${c.start}</button></div><p class="skip" role="status"></p></div>
 <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(digit).join('')}${digit(0)}<button type="button" class="wide" data-k="del" disabled>${c.del}</button></div>
-<script type="application/json" id="demo-text">${JSON.stringify({ ...c.demo, url: STORE })}</script>
+<script type="application/json" id="demo-text">${JSON.stringify({ ...c.demo, url: GET })}</script>
 </div>
-<div class="cta"><a class="btn" href="${STORE}">${c.store}</a><p class="note">${c.note}</p></div>
+<div class="cta">${stores(c)}<p class="note">${c.note}</p></div>
 </div></div>
 <section class="tower" id="tower"><div class="wrap">
 <div class="grid">
@@ -94,12 +98,12 @@ function home(lang) {
 </section>
 <section class="board" id="ranking"><div class="wrap grid"><div class="phone">${img(`board-${lang}.webp`, c.boardAlt, 590, 1279)}</div><div><h2 class="ink">${c.boardH}</h2><p class="lead">${c.boardP}</p></div></div></section>
 <section id="faq"><div class="wrap"><div class="faq"><h2 class="ink">${c.faqH}</h2><div>${c.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></section>
-<section class="last"><div class="wrap">${img('icon.webp', '', 384, 384)}<h2 class="ink">${c.lastH}</h2><a class="btn" href="${STORE}">${c.store}</a></div></section>
+<section class="last"><div class="wrap">${img('icon.webp', '', 384, 384)}<h2 class="ink">${c.lastH}</h2>${stores(c)}</div></section>
 </main>
 ${footer(c)}`;
 }
 
-const simpleTop = `<header class="top"><div class="wrap"><a class="logo" href="/">${img('logo.webp', 'Blink4', 660, 200, false)}</a><a class="btn small push" href="${STORE}">App Store</a></div></header>`;
+const simpleTop = `<header class="top"><div class="wrap"><a class="logo" href="/">${img('logo.webp', 'Blink4', 660, 200, false)}</a><a class="btn small push" href="${GET}">Blink4</a></div></header>`;
 function legal(key) {
   const d = LEGAL[key];
   const part = (b) => (b.list ? `<ul>${b.list.map((x) => `<li>${x}</li>`).join('')}</ul>` : b.map((x) => `<p>${x}</p>`).join(''));
@@ -119,6 +123,15 @@ ${simpleTop}
 <main class="last lost"><div><h1 class="ink">You blinked.<br><b>Gözünü kırptın.</b></h1><p>This page is gone. Bu sayfa yok.</p><a class="btn" href="/">Blink4</a></div></main>
 ${footer(BOTH)}`;
 
+// Tek indirme linki: iPhone App Store'a, Android Google Play'e gider; bilgisayarda iki dugme gorunur.
+const getPage = `${head({ lang: 'en', title: 'Get Blink4 | Blink4 indir', desc: 'Blink4 is free on the App Store and Google Play. App Store ve Google Play’de ücretsiz.', url: `${SITE}${GET}`, extra: `<script>(function(){var n=navigator,u=n.userAgent,s=(new URLSearchParams(location.search).get('s')||'site').replace(/[^a-z0-9_]/gi,'').slice(0,30);
+if(/android/i.test(u))location.replace('${PLAY}&referrer='+encodeURIComponent('utm_source='+s+'&utm_medium=link'));
+else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))location.replace('https://apps.apple.com/app/apple-store/id${APP_ID}?pt=128371006&ct='+s+'&mt=8');})()</script>\n` })}
+<body>
+${simpleTop}
+<main class="last lost"><div>${img('icon.webp', '', 384, 384, false)}<h1 class="ink">Get Blink4<br><b>Blink4’ü indir</b></h1><p>Free on iPhone, iPad and Android. iPhone, iPad ve Android’de ücretsiz.</p>${stores({ store: 'App Store', play: 'Google Play' })}</div></main>
+${footer(BOTH)}`;
+
 const pair = `<xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="${SITE}/tr/"/>`;
 const out = {
   'index.html': home('en'),
@@ -126,6 +139,7 @@ const out = {
   'privacy.html': legal('privacy'),
   'terms.html': legal('terms'),
   '404.html': notFound,
+  'get.html': getPage,
   'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
   'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n<url><loc>${SITE}/</loc>${pair}</url>\n<url><loc>${SITE}/tr/</loc>${pair}</url>\n<url><loc>${SITE}/privacy</loc></url>\n<url><loc>${SITE}/terms</loc></url>\n</urlset>\n`,
 };
